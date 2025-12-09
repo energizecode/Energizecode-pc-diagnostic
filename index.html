@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Diagnostic Tool</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="header-content">
+        <h1>🧠 System Diagnostic Tool</h1>
+        <p>Check your device features directly in your browser</p>
+      </div>
+      <a href="https://wa.me/2349058009420" target="_blank" class="whatsapp-btn" title="Contact us on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- System Info -->
+    <section id="system-info" class="card">
+      <h2>💻 System Information</h2>
+      <div class="card-content">
+        <div id="sysResult" class="test-result">
+          Click the button to analyze your system
+        </div>
+        <button onclick="getSystemInfo()" class="primary-button">
+          <span class="icon">🔍</span> Analyze System
+        </button>
+      </div>
+    </section>
+
+    <!-- Camera Test -->
+    <section id="camera-test" class="card">
+      <h2>📸 Camera Test</h2>
+      <div class="card-content">
+        <div id="cameraContainer" class="media-container">
+          <video id="cameraStream" autoplay playsinline></video>
+        </div>   
+        <button onclick="testCamera()" class="primary-button">
+          <span class="icon">📹</span> Start Camera
+        </button>
+        <button onclick="stopCamera()" class="primary-button">
+          <span class="icon">⏹️</span> Stop Camera
+        </button>
+      </div>
+    </section>
+
+    <!-- Audio Test -->
+    <section id="audio-test" class="card">
+      <h2>🔊 Audio Test</h2>
+      <div class="card-content">
+        <div id="audioContainer" class="test-result">
+          <div class="audio-status">Speaker test: Play a sound to check your audio</div>
+          <button onclick="playSound()" class="primary-button">
+            <span class="icon">🔈</span> Play Test Sound
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Microphone Test -->
+    <section id="microphone-test" class="card">
+      <h2>🎤 Microphone Test</h2>
+      <div class="card-content">
+        <div id="microphoneResult" class="test-result">
+          Click to test your microphone
+        </div>
+        <button onclick="testMicrophone()" class="primary-button">
+          <span class="icon">🎙️</span> Test Microphone
+        </button>
+      </div>
+    </section>
+
+    <!-- Battery Test -->
+    <section id="battery-test" class="card">
+      <h2>🔋 Battery Status</h2>
+      <div class="card-content">
+        <div id="batteryInfo" class="test-result">
+          Click to check battery information
+        </div>
+        <button onclick="checkBattery()" class="primary-button">
+          <span class="icon">⚡</span> Check Battery
+        </button>
+      </div>
+    </section>
+
+    <!-- Network Test -->
+    <section id="network-test" class="card">
+      <h2>🌐 Network Status</h2>
+      <div class="card-content">
+        <div id="networkInfo" class="test-result">
+          Click to check network connectivity
+        </div>
+        <button onclick="checkNetwork()" class="primary-button">
+          <span class="icon">📡</span> Check Connection
+        </button>
+      </div>
+    </section>
+
+    <!-- WiFi Test -->
+    <section id="wifi-test" class="card">
+      <h2>📶 WiFi Test</h2>
+      <div class="card-content">
+        <div id="wifiResult" class="test-result">
+          Click to analyze WiFi connection
+        </div>
+        <button onclick="testWiFi()" class="primary-button">
+          <span class="icon">📡</span> Check WiFi
+        </button>
+      </div>
+    </section>
+
+    <!-- Bluetooth Test -->
+    <section id="bluetooth-test" class="card">
+      <h2>🔷 Bluetooth Scanner</h2>
+      <div class="card-content">
+        <div id="bluetoothResult" class="test-result">
+          Click to scan for nearby Bluetooth devices
+        </div>
+        <button onclick="testBluetooth()" class="primary-button">
+          <span class="icon">🔍</span> Scan Devices
+        </button>
+      </div>
+    </section>
+
+    <!-- Hotspot Test -->
+    <section id="hotspot-test" class="card">
+      <h2>📱 Hotspot Checker</h2>
+      <div class="card-content">
+        <div id="hotspotResult" class="test-result">
+          Click to check hotspot capabilities
+        </div>
+        <button onclick="testHotspot()" class="primary-button">
+          <span class="icon">📲</span> Check Hotspot
+        </button>
+      </div>
+    </section>
+
+    <!-- Keyboard Test -->
+    <section id="keyboard-test" class="card">
+      <h2>⌨️ Keyboard Test</h2>
+      <div class="card-content">
+        <p class="test-instruction">Press any key to test your keyboard...</p>
+        <div id="keyDisplay" class="test-result key-display">
+          Waiting for input...
+        </div>
+      </div>
+    </section>
+
+    <!-- USB Test -->
+    <section id="usb-test" class="card">
+      <h2>🔌 USB Connection</h2>
+      <div class="card-content">
+        <div id="usbResult" class="test-result">
+          Click to detect USB devices
+        </div>
+        <button onclick="testUSB()" class="primary-button">
+          <span class="icon">🔍</span> Detect USB Device
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <p>&copy; <span id="year"></span> System Diagnostic Tool | Built with HTML, CSS & JS by <strong>EnergizeCode</strong></p>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="about.html">About</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h3>Connect with Us</h3>
+        <div class="social-links">
+          <a href="https://www.linkedin.com/in/energizecode" target="_blank" class="social-icon" title="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="https://youtube.com/@energizecode" target="_blank" class="social-icon" title="YouTube">
+            <i class="fab fa-youtube"></i>
+          </a>
+          <a href="https://github.com/energizecode" target="_blank" class="social-icon" title="GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="https://www.facebook.com/energizecodetech247" target="_blank" class="social-icon" title="Facebook">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="https://www.tiktok.com/@energizecode" target="_blank" class="social-icon" title="TikTok">
+            <i class="fab fa-tiktok"></i>
+          </a>
+          <a href="https://x.com/energizecode" target="_blank" class="social-icon" title="X (Twitter)">
+            <i class="fab fa-x"></i>
+          </a>
+          <a href="https://www.instagram.com/energizecodetech247/" target="_blank" class="social-icon" title="Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="https://www.threads.net/@energizecodetech247" 
+   target="_blank" 
+   class="social-icon threads" 
+   title="Threads">
+  <img src="src/img/icons8-threads.svg" alt="Threads logo">
+</a>
+
+          <a href="https://medium.com/@energizecode" target="_blank" class="social-icon" title="Medium">
+            <i class="fab fa-medium"></i>
+          </a>
+          <a href="https://wa.me/2349058009420" target="_blank" class="social-icon" title="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+          <a href="mailto:energizecodetech@gmail.com" class="social-icon" title="Email">
+            <i class="fas fa-envelope"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="src/main.js"></script>
+</body>
+</html>
